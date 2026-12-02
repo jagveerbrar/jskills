@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Unified project scaffolding CLI for industry-analysis skill.
 
-Executed ONLY after explicit human confirmation at Dialogue Gate 3.
-Scaffolds a new project workspace under /Users/jagveersingh.brar/Projects/<slug>/,
+Executed ONLY after explicit human confirmation at Dialogue Gate 2.
+Scaffolds a new project workspace under /Users/jagveersinghbrar/Projects/<slug>/,
 writes AGENTS.md, TODOS.md, concept-dossier.md, symlinks context.md,
 and registers the project in ~/active-topics.md.
 """
@@ -10,16 +10,36 @@ and registers the project in ~/active-topics.md.
 from __future__ import annotations
 
 import argparse
+import datetime
 import os
+import re
 import sys
 from pathlib import Path
 
-PROJECTS_ROOT = Path(os.environ.get("PROJECTS_ROOT", Path.home() / "Projects"))
-ACTIVE_TOPICS_PATH = Path(os.environ.get("ACTIVE_TOPICS_PATH", Path.home() / "active-topics.md"))
+PROJECTS_ROOT = Path(os.environ.get("PROJECTS_ROOT", Path.home() / "Projects")).resolve()
+ACTIVE_TOPICS_PATH = Path(os.environ.get("ACTIVE_TOPICS_PATH", Path.home() / "active-topics.md")).resolve()
+SLUG_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
+
+
+def validate_slug(slug: str) -> Path:
+    """Validate slug format and ensure resolved target stays inside PROJECTS_ROOT."""
+    if not SLUG_PATTERN.match(slug):
+        raise ValueError(
+            f"Invalid slug '{slug}': must match ^[a-z0-9][a-z0-9-]{{0,62}}$ (no slashes or '..')."
+        )
+    target_dir = (PROJECTS_ROOT / slug).resolve()
+    if target_dir.parent != PROJECTS_ROOT:
+        raise ValueError(f"Path traversal blocked: '{target_dir}' escapes '{PROJECTS_ROOT}'.")
+    return target_dir
+
+
+def sanitize_table_cell(value: str) -> str:
+    """Prevent markdown table corruption or row injection in active-topics.md."""
+    return " ".join(value.replace("|", "-").splitlines()).strip()
 
 
 def scaffold_project(slug: str, title: str, description: str, keywords: str) -> None:
-    target_dir = PROJECTS_ROOT / slug
+    target_dir = validate_slug(slug)
     if target_dir.exists():
         print(f"[!] Warning: Directory already exists at {target_dir}")
     else:
@@ -117,7 +137,10 @@ def scaffold_project(slug: str, title: str, description: str, keywords: str) -> 
     if ACTIVE_TOPICS_PATH.exists():
         content = ACTIVE_TOPICS_PATH.read_text(encoding="utf-8")
         if f"**{slug}**" not in content:
-            new_row = f"| **{slug}** | [`{target_dir}/AGENTS.md`](file://{target_dir}/AGENTS.md) | {description} | `{slug}`, {keywords} | Active | {os.popen('date +%Y-%m-%d').read().strip()} | Discovery calls completed & pilot LOI signed |\n"
+            today_str = datetime.date.today().isoformat()
+            safe_desc = sanitize_table_cell(description)
+            safe_keywords = sanitize_table_cell(keywords)
+            new_row = f"| **{slug}** | [`{target_dir}/AGENTS.md`](file://{target_dir}/AGENTS.md) | {safe_desc} | `{slug}`, {safe_keywords} | Active | {today_str} | Discovery calls completed & pilot LOI signed |\n"
             # Append before trailing empty lines
             lines = content.rstrip().split("\n")
             lines.append(new_row.strip())

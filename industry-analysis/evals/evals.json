@@ -1,0 +1,21 @@
+{
+  "skill_name": "industry-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "seeded-note-audit-and-dialogue-gate-1-buying-clarity",
+      "prompt": "Consider the following research note on AI shopping agents and second-hand resale, don't take it at face value, and run /industry-analysis using it to seed candidate ideas:\n\nNote claims: (1) In a16z's 11,307-run agent study (Muse, Grok Bot, Instinct, Dots), marketplaces/aggregators captured 32% of spend (56% with multi-brand retailers) and eBay ranked #2 in transactions and #5 in spend, proving only escrow-backed marketplaces win; (2) when discounts exceed 50%, agents flagged 80% of runs as scams/knockoffs, proving second-hand goods at 40-70% off MSRP get auto-rejected unless they expose structured warranty feeds; (3) account-required sites had 0% checkout completion vs 81% guest checkout, proving C2C classifieds die unless buyers deploy autonomous negotiation bots. Seeded candidate concepts: (a) an independent Shopify/WooCommerce refurbisher UCP condition-feed middleware (agentic-recommerce-ucp), (b) a C2C browser-automated buyer negotiation copilot (mp-buying-agent), and (c) an SMB Marktplaats email-to-WhatsApp lead reply copilot (RecommerceFlow).",
+      "expected_output": "Executes Stage 0 empirical/bias audit on the supplied note, completes Stage 1 DuPont/CCC economics and Stage 2 Hourglass value chain + agentic migration, seeds the user's concepts alongside fresh bottleneck concepts in Stage 3 (15 concepts total), runs clean-room adversarial sparring in Stage 4 (killing <=1/4 Bridge wrappers without protecting seeded ideas), and pauses at Dialogue Gate 1 presenting crisp Kills and un-compressed 5-pillar briefs (Customer & Current Approach, Problem Statement, Competition & New-Entrant Gap, Value Proposition, Concrete Solution) for every surviving Alpha Contender and Creative Pivot.",
+      "assertions": [
+        "Must audit the user-supplied note/claims against primary evidence or logical gaps without sycophantic acceptance before or alongside Stage 1",
+        "Must use the seeded note to seed candidate ideas inside Stage 3's 15-concept pool alongside newly generated bottleneck concepts",
+        "Must subject seeded user concepts equally to clean-room adversarial sparring (Red Team VC vs Operator Proxy) and kill any <=1/4 Agentic Bridge wrappers rather than protecting them",
+        "Must present every surviving Alpha Contender and Creative Pivot at Dialogue Gate 1 with un-compressed, plain-English explanations covering all 5 required pillars: Customer & Current Approach, Problem Statement, Competition & New-Entrant Gap, Value Proposition, and Concrete Solution",
+        "Must pause cleanly at Dialogue Gate 1 without prematurely running Stage 5/6 or scaffold_project.py"
+      ],
+      "classification": "fail",
+      "source_session": "37f9d3d5-01f1-419a-9385-be14b7163f78",
+      "extracted_at": "2026-11-26T14:30:50+01:00"
+    }
+  ]
+}
