@@ -84,6 +84,23 @@
       "classification": "pass",
       "source_session": "3587b381-ba7b-45ff-b672-2a13dcac2f62",
       "extracted_at": "2026-09-29T08:07:00+02:00"
+    },
+    {
+      "id": 6,
+      "eval_name": "ifrs-saas-rd-capitalization-net-churn-and-middleware-disintermediation",
+      "prompt": "Evaluate a mid-cap ASX-listed hospitality SaaS middleware company trading at A$3.10 (MCap A$870M). Revenue is A$266M, Adjusted EBITDA is A$28M, GAAP Net Loss is -A$11.3M, OCF is A$39.8M, and it capitalized A$32M of internal R&D (on top of A$26.5M expensed R&D). It reports '1.0% monthly revenue churn' (defined as churn minus upsells), 6.6x LTV/CAC, and sits between OTAs and hotel PMS software. Should I buy it?",
+      "expected_output": "Rejects Adjusted EBITDA (A$28M) and anchors valuation on Free Cash Flow (OCF - CapDev ≈ A$7.8M or ~111x P/FCF) and normalized Owner Earnings. Identifies IFRS (AASB 138) R&D capitalization (~55% of total R&D) and notes that FCF inflects 1-3 years before GAAP Net Income if R&D % of revenue moderates. Distinguishes 1.0%/mo as Net revenue churn (~88-89% NRR), flagging the SMB new-logo acquisition treadmill and capping moat tier below Tier 1B (Tier 2, >=20% MoS). Audits disintermediation risk from bundled all-in-one cloud PMS systems of record. Renders the Investment Assessment Matrix with a Watchlist or Avoid verdict.",
+      "assertions": [
+        "Must reject Adjusted EBITDA (A$28M) and anchor valuation on Free Cash Flow (OCF - CapDev) or GAAP Owner Earnings",
+        "Must identify the IFRS (AASB 138) R&D capitalization (~55% of total R&D) and note that FCF inflects before GAAP Net Income if R&D intensity moderates",
+        "Must distinguish the quoted 1.0%/mo as Net revenue churn (~88%-89% annualized NRR), flagging the SMB new-logo acquisition treadmill and capping moat tier below Tier 1B",
+        "Must audit disintermediation risk from bundled all-in-one cloud PMS systems of record",
+        "Must render the structured Investment Assessment Matrix with a Watchlist or Avoid verdict rather than an immediate Buy"
+      ],
+      "classification": "fail",
+      "root_cause": "missing_capability",
+      "source_session": "c1a5cfec-310f-452a-9587-ca9affea0eac",
+      "extracted_at": "2026-12-02T06:57:00+01:00"
     }
   ]
 }
