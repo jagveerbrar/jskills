@@ -191,7 +191,7 @@ Evaluate the mined workflow against this strict gate:
   - Does it require specialized prompts, safety boundaries, schema enforcement, or custom CLI scripts?
   $\rightarrow$ **Proceed to Step 2.3.**
 * **Fail Criteria (Rule/Prompt Only):**
-  - Is it a single instruction, general preference, or tone constraint? $\rightarrow$ **Reject skill creation; propose update to [`context.md`](file:///Users/jagveersinghbrar/Projects/jskills/context.md)**.
+  - Is it a single instruction, general preference, or tone constraint? $\rightarrow$ **Reject skill creation; propose update to [`AGENTS.md`](file:///Users/jagveersinghbrar/Projects/jskills/AGENTS.md)**.
   - Is it a reusable 1-turn prompt snippet? $\rightarrow$ **Reject skill creation; propose addition to [`prompt-library.md`](file:///Users/jagveersinghbrar/Projects/jskills/prompt-library.md)**.
 
 #### Step 2.3: Prior Art Discovery & Triage (Mandatory Hard Gate)

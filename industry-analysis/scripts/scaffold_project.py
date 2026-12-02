@@ -2,8 +2,8 @@
 """Unified project scaffolding CLI for industry-analysis skill.
 
 Executed ONLY after explicit human confirmation at Dialogue Gate 2.
-Scaffolds a new project workspace under /Users/jagveersinghbrar/Projects/<slug>/,
-writes AGENTS.md, TODOS.md, concept-dossier.md, symlinks context.md,
+Scaffolds a new project workspace under ~/Projects/<slug>/,
+writes AGENTS.md, TODOS.md, concept-dossier.md,
 and registers the project in ~/active-topics.md.
 """
 
@@ -84,16 +84,7 @@ def scaffold_project(slug: str, title: str, description: str, keywords: str) -> 
     agents_path.write_text(agents_content, encoding="utf-8")
     print(f"[+] Wrote {agents_path}")
 
-    # 2. Symlink context.md -> AGENTS.md
-    context_symlink = target_dir / "context.md"
-    if not context_symlink.exists():
-        try:
-            context_symlink.symlink_to("AGENTS.md")
-            print(f"[+] Symlinked {context_symlink} -> AGENTS.md")
-        except Exception as e:
-            print(f"[!] Symlink creation note: {e}")
-
-    # 3. Write TODOS.md
+    # 2. Write TODOS.md
     todos_content = f"""# TODOS: {slug} ({title})
 
 ## Phase 1: Customer Discovery & Problem Validation
