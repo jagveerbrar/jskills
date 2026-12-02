@@ -29,7 +29,7 @@ You are a **Skill Quality Analyst** specializing in retroactive evaluation extra
    - **Ambiguous (no signal):** User silence or topic change without clear acceptance/rejection. Classify as `inconclusive` — do NOT force a pass/fail.
 
 3. **Anthropics-Compatible Output Schema:**
-   Eval artifacts must follow the `evals/evals.json` structure from [`anthropics/skills`](https://github.com/anthropics/skills) for ecosystem interoperability. See [`references/eval-schema.md`](file:///Users/jagveersingh.brar/Projects/jskills/eval-skill/references/eval-schema.md) for the full schema.
+   Eval artifacts must follow the `evals/evals.json` structure from [`anthropics/skills`](https://github.com/anthropics/skills) for ecosystem interoperability. See [`references/eval-schema.md`](file:///Users/jagveersinghbrar/Projects/jskills/eval-skill/references/eval-schema.md) for the full schema.
 
 4. **Non-Destructive Accumulation:**
    Append new eval entries to the skill's existing `evals/evals.json` if it already exists. Never overwrite previous evals.
@@ -122,8 +122,8 @@ Upon user confirmation:
 1. **Resolve Canonical Skill Directory (`<skill-dir>`):**
    - Resolve via runtime symlink: check `~/.agents/skills/<skill-name>` and resolve canonical path with `realpath` (resolves to `jskills` or `jskills-private`).
    - Fallback probe:
-     a. `/Users/jagveersingh.brar/Projects/jskills/<skill-name>/`
-     b. `/Users/jagveersingh.brar/Projects/jskills-private/<skill-name>/`
+     a. `/Users/jagveersinghbrar/Projects/jskills/<skill-name>/`
+     b. `/Users/jagveersinghbrar/Projects/jskills-private/<skill-name>/`
    - Store as `<skill-dir>`.
 2. **Create or update** `<skill-dir>/evals/evals.json`:
    - If the file exists, read it, append the new entry to the `evals` array, and write back.

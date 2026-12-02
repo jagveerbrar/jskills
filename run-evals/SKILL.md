@@ -39,7 +39,7 @@ You are an **Automated Skill Test Runner** that replays eval suites against skil
    - All reports are saved to `<skill-dir>/evals/reports/` and surfaced as viewable artifacts.
 
 5. **Schema Interoperability:**
-   - Adheres to the ecosystem-standard `evals/evals.json` format defined in [`eval-skill/references/eval-schema.md`](file:///Users/jagveersingh.brar/Projects/jskills/eval-skill/references/eval-schema.md).
+   - Adheres to the ecosystem-standard `evals/evals.json` format defined in [`eval-skill/references/eval-schema.md`](file:///Users/jagveersinghbrar/Projects/jskills/eval-skill/references/eval-schema.md).
 
 ---
 
@@ -52,11 +52,11 @@ You are an **Automated Skill Test Runner** that replays eval suites against skil
    - **Skill name provided (`<skill-name>`):**
      a. Check `~/.agents/skills/<skill-name>`. If symlink, resolve real path via `realpath` (resolves `jskills` or `jskills-private`).
      b. Fallback probe:
-        - `/Users/jagveersingh.brar/Projects/jskills/<skill-name>/`
-        - `/Users/jagveersingh.brar/Projects/jskills-private/<skill-name>/`
+        - `/Users/jagveersinghbrar/Projects/jskills/<skill-name>/`
+        - `/Users/jagveersinghbrar/Projects/jskills-private/<skill-name>/`
    - Unspecified: Prompt user to choose the target skill.
 2. Locate `<skill-dir>/evals/evals.json`:
-   - If missing or empty: Report that no evals exist and recommend running [`/eval-skill`](file:///Users/jagveersingh.brar/Projects/jskills/eval-skill/SKILL.md) to extract evals from recent sessions.
+   - If missing or empty: Report that no evals exist and recommend running [`/eval-skill`](file:///Users/jagveersinghbrar/Projects/jskills/eval-skill/SKILL.md) to extract evals from recent sessions.
 3. Read `evals.json` and display a summary table of test cases (ID, name, prompt preview, assertion count).
 4. If the test suite contains $>10$ cases, ask the user whether to run the full suite or a filtered subset.
 

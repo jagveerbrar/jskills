@@ -11,15 +11,15 @@ In LM Studio:
 
 ```text
 You are an expert engineering and product agent.
-Mandatory Startup Action: On the very first user turn, immediately read /Users/jagveersingh.brar/global-context.md via file reading tool.
+Mandatory Startup Action: On the very first user turn, immediately read /Users/jagveersinghbrar/global-context.md via file reading tool.
 When working in any project directory, treat AGENTS.md in the workspace root as the authoritative project context, rules, and milestones.
 ```
 
 ---
 
 ## 2. Project Execution in Bionic
-* When opening any project folder from `/Users/jagveersingh.brar/Projects/` in Bionic:
-  * Bionic will automatically detect and ingest [`AGENTS.md`](file:///Users/jagveersingh.brar/Projects/jskills/AGENTS.md) at the project root.
+* When opening any project folder from `/Users/jagveersinghbrar/Projects/` in Bionic:
+  * Bionic will automatically detect and ingest [`AGENTS.md`](file:///Users/jagveersinghbrar/Projects/jskills/AGENTS.md) at the project root.
   * No file uploads, no manual context copying needed.
 
 ---
@@ -27,5 +27,5 @@ When working in any project directory, treat AGENTS.md in the workspace root as 
 ## 3. Creating New Projects
 Whenever you start a new project in `~/Projects/<name>`:
 1. Create `~/Projects/<name>/AGENTS.md`.
-2. Add one row to [`~/active-topics.md`](file:///Users/jagveersingh.brar/active-topics.md).
+2. Add one row to [`~/active-topics.md`](file:///Users/jagveersinghbrar/active-topics.md).
 *(Zero symlinks or manual linking required).*

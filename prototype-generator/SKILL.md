@@ -71,7 +71,7 @@ flowchart TD
 ## Step-by-Step Procedural Runbook
 
 ### Phase 0: Deep Discovery Research Subagent
-1. **Spawn Research Subagent:** Launch a dedicated subagent with type `research` and prompt from [`references/stage-prompts.md#1-phase-0-deep-discovery-research-subagent-injection-prompt`](file:///Users/jagveersingh.brar/Projects/jskills/prototype-generator/references/stage-prompts.md).
+1. **Spawn Research Subagent:** Launch a dedicated subagent with type `research` and prompt from [`references/stage-prompts.md#1-phase-0-deep-discovery-research-subagent-injection-prompt`](file:///Users/jagveersinghbrar/Projects/jskills/prototype-generator/references/stage-prompts.md).
 2. **Execute 5-Pillar Generic Web Search:**
    - Market Demand & Willingness-to-Pay (WTP) Anchors.
    - Operator/User Pain Proof & Raw Forum Complaints (Reddit, industry review boards).
@@ -142,11 +142,11 @@ flowchart TD
    *(Note: Reserve `Validated` strictly for post-sprint real-world commercial traction with LOIs/revenue).*
 2. **Resource Hygiene:** Ensure all background subagents and transient scratch files are purged.
 3. **Deliverable Presentation:** Present the completed deliverables with clickable links:
-   - Interactive Smoke Test: `file:///Users/jagveersingh.brar/Projects/RawIdeas/<slug>/index.html`
-   - GTM Execution Pack: `file:///Users/jagveersingh.brar/Projects/RawIdeas/<slug>/gtm_plan.md`
-   - Empirical Validation: `file:///Users/jagveersingh.brar/Projects/RawIdeas/<slug>/empirical_validation.md`
-   - Decision Memo: `file:///Users/jagveersingh.brar/Projects/RawIdeas/<slug>/decision_memo.md`
-   - Market Intelligence Dossier: `file:///Users/jagveersingh.brar/Projects/RawIdeas/<slug>/market_intelligence.md`
+   - Interactive Smoke Test: `file:///Users/jagveersinghbrar/Projects/RawIdeas/<slug>/index.html`
+   - GTM Execution Pack: `file:///Users/jagveersinghbrar/Projects/RawIdeas/<slug>/gtm_plan.md`
+   - Empirical Validation: `file:///Users/jagveersinghbrar/Projects/RawIdeas/<slug>/empirical_validation.md`
+   - Decision Memo: `file:///Users/jagveersinghbrar/Projects/RawIdeas/<slug>/decision_memo.md`
+   - Market Intelligence Dossier: `file:///Users/jagveersinghbrar/Projects/RawIdeas/<slug>/market_intelligence.md`
 
 ---
 

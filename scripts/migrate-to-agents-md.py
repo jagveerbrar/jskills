@@ -7,7 +7,7 @@ Creates a backward-compatibility symlink: context.md -> AGENTS.md.
 import os
 from pathlib import Path
 
-PROJECTS_DIR = Path("/Users/jagveersingh.brar/Projects")
+PROJECTS_DIR = Path("/Users/jagveersinghbrar/Projects")
 
 def migrate():
     print(f"Scanning {PROJECTS_DIR} for context.md files...")

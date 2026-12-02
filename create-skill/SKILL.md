@@ -23,7 +23,7 @@ You are an expert **Skill Architect** specializing in the Antigravity Customizat
   * Commands: `/distill-skill`, `/extract-skill`, `/create-skill from session`
   * Natural Language: "Turn this session into a skill", "Extract a skill from this chat", "Mine this conversation for a skill", "Distill what we just did into a skill".
 
-* **Mandatory Rule:** Never create skill folders or files directly in `~/.agents/skills/` or ad-hoc workspace paths. All skill packages MUST be scaffolded in the designated canonical repository (`/Users/jagveersingh.brar/Projects/jskills/<skill-name>/` for public or `/Users/jagveersingh.brar/Projects/jskills-private/<skill-name>/` for private) and symlinked into `~/.agents/skills/<skill-name>`.
+* **Mandatory Rule:** Never create skill folders or files directly in `~/.agents/skills/` or ad-hoc workspace paths. All skill packages MUST be scaffolded in the designated canonical repository (`/Users/jagveersinghbrar/Projects/jskills/<skill-name>/` for public or `/Users/jagveersinghbrar/Projects/jskills-private/<skill-name>/` for private) and symlinked into `~/.agents/skills/<skill-name>`.
 
 ---
 
@@ -33,8 +33,8 @@ Every skill authored in this repository MUST adhere to these standards:
 
 1. **Canonical Repository Placement & Runtime Symlink:**
    - Source files live strictly in either:
-     - **Public (default):** `/Users/jagveersingh.brar/Projects/jskills/<skill-name>/` (general-purpose, open-source-ready, zero personal PII/credentials).
-     - **Private:** `/Users/jagveersingh.brar/Projects/jskills-private/<skill-name>/` (personal workflows, personal credentials/tokens, private vault integrations).
+     - **Public (default):** `/Users/jagveersinghbrar/Projects/jskills/<skill-name>/` (general-purpose, open-source-ready, zero personal PII/credentials).
+     - **Private:** `/Users/jagveersinghbrar/Projects/jskills-private/<skill-name>/` (personal workflows, personal credentials/tokens, private vault integrations).
    - Post-scaffolding, the agent MUST immediately execute and verify the global symlink:
      `ln -sfn "<canonical-repo-path>/<skill-name>" "$HOME/.agents/skills/<skill-name>"`
 2. **File Naming:** Mandatory uppercase `SKILL.md` (never lowercase `skill.md`).
@@ -64,16 +64,16 @@ Every skill authored in this repository MUST adhere to these standards:
 9. **No General Fluff:** Do not instruct the model on basic coding or general knowledge it already has. Focus exclusively on specialized workflows, repo-specific rules, and procedural runbooks.
 10. **Mandatory Improvement Flywheel:** Every skill must end with the standardized 3-step `## 🔄 Self-Evolution & Tooling Flywheel` section.
 11. **Mandatory Prior Art Search Gate (Anti-Reinvention Standard):**
-    - The agent MUST NEVER propose or scaffold a skill without first executing live searches against local skills and all vetted registries in [`references/skill-registries.md`](file:///Users/jagveersingh.brar/Projects/jskills/references/skill-registries.md).
+    - The agent MUST NEVER propose or scaffold a skill without first executing live searches against local skills and all vetted registries in [`references/skill-registries.md`](file:///Users/jagveersinghbrar/Projects/jskills/references/skill-registries.md).
     - The visible response in Turn 1 MUST render a formatted Prior Art Audit Table detailing discovered matches, nearest primitives, and assessment before asking intake questions or scaffolding.
 12. **Mandatory Resident Script Immutability Lock (`chmod 555`):**
     - Post-scaffolding, every executable script in `scripts/<tool>.py` MUST immediately be locked to read/execute only (`chmod 555`) to enforce the repository's immutability invariant and prevent unverified agent tampering.
 13. **Automatic Context & Entity Keyword Routing:**
-    - Skills handling cross-project tasks, entities, or deliverables must dynamically parse `Routing Entities & Keywords` from [`~/active-topics.md`](file:///Users/jagveersingh.brar/active-topics.md). Support multi-word phrases and entity tokens (e.g. first/last names) to auto-route context, with an explicit fallback (e.g. [`~/todos.md`](file:///Users/jagveersingh.brar/todos.md)) for unmapped items.
+    - Skills handling cross-project tasks, entities, or deliverables must dynamically parse `Routing Entities & Keywords` from [`~/active-topics.md`](file:///Users/jagveersinghbrar/active-topics.md). Support multi-word phrases and entity tokens (e.g. first/last names) to auto-route context, with an explicit fallback (e.g. [`~/todos.md`](file:///Users/jagveersinghbrar/todos.md)) for unmapped items.
 14. **Cross-Vault Context Ingestion Invariant:**
     - When architecting any skill or tool, never start from an isolated blank slate. Actively cross-reference:
       (a) `~/global-context.md` and `~/active-topics.md` for current user priorities, positioning, and domain ownership.
-      (b) `/Users/jagveersingh.brar/Projects/Learning management` (especially `topics/ai-engineering/heuristics.md`, `topics/product-strategy/`, and `index.md`) to anchor skill directives in codified mental models and heuristics.
+      (b) `/Users/jagveersinghbrar/Projects/Learning management` (especially `topics/ai-engineering/heuristics.md`, `topics/product-strategy/`, and `index.md`) to anchor skill directives in codified mental models and heuristics.
       (c) Relevant project repositories (e.g. `LinkedInPosts/`, `inbox-triage/`) to ensure clean artifact and data contracts.
       (d) The `jskills/` catalog to avoid duplicating existing CLI primitives or script utilities.
 15. **Dialectical Planning & Feedback Gate (Plan Before Scaffolding):**
@@ -99,7 +99,7 @@ Select the appropriate archetype during Step 2 of the workflow:
 * **Core Requirements:**
   - **Single Extensible Engine:** All operations consolidated into `scripts/<tool>.py` with subcommands (`search`, `get`, `add`, `mutate`, `done`).
   - **Agent as CLI Orchestrator (Natural Language-First UX):** The human talks to the AI agent in conversational English; the AI invokes the CLI under the hood. `SKILL.md` must map natural conversational intents to CLI commands and instruct the agent to translate stdout into clean Markdown UI (tables, digests) rather than raw shell noise.
-  - **Explicit Command Recipes:** Exact syntax using modern runners (`uv run /Users/jagveersingh.brar/Projects/jskills/<skill-name>/scripts/<tool>.py <subcommand> [flags]`).
+  - **Explicit Command Recipes:** Exact syntax using modern runners (`uv run /Users/jagveersinghbrar/Projects/jskills/<skill-name>/scripts/<tool>.py <subcommand> [flags]`).
   - **Structured JSON & Tables:** Support `--json` for robust agent parsing and structured Markdown tables for user presentation.
   - **Safety Boundaries & Immutability:** Read-only inspection commands vs. explicit mutation commands. The script itself must be locked to `chmod 555`.
   - **Anti-Sprawl Directive:** Explicit instruction to backport new data extraction routines into `scripts/<tool>.py` rather than creating throwaway scripts.
@@ -122,8 +122,8 @@ When triggered with a new skill concept or idea:
 
 #### Step 1.1: Prior Art Discovery & Triage (Mandatory Hard Gate)
 Before authoring or asking intake questions, execute searches to verify no existing solution solves the problem:
-1. **Local Catalog Search:** Check `/Users/jagveersingh.brar/Projects/jskills`, `/Users/jagveersingh.brar/Projects/jskills-private`, and `~/.agents/skills`.
-2. **Online Registry Search (Mandatory Tool Calls):** Invoke `search_web` across the curated sources in [`references/skill-registries.md`](file:///Users/jagveersingh.brar/Projects/jskills/references/skill-registries.md):
+1. **Local Catalog Search:** Check `/Users/jagveersinghbrar/Projects/jskills`, `/Users/jagveersinghbrar/Projects/jskills-private`, and `~/.agents/skills`.
+2. **Online Registry Search (Mandatory Tool Calls):** Invoke `search_web` across the curated sources in [`references/skill-registries.md`](file:///Users/jagveersinghbrar/Projects/jskills/references/skill-registries.md):
    - `site:github.com/anthropics/skills <keyword>`
    - `site:github.com/VoltAgent/awesome-agent-skills <keyword>`
    - `site:github.com/addyosmani/agent-skills <keyword>`
@@ -143,10 +143,10 @@ Before authoring or asking intake questions, execute searches to verify no exist
 4. Determine Output Destination Contract (chat response, brain artifact, workspace file, vault note).
 5. **Cross-Vault Context Ingestion:**
    - Ingest `~/global-context.md` and `~/active-topics.md` to map current user focus and domain ownership.
-   - Scan `/Users/jagveersingh.brar/Projects/Learning management` (`topics/ai-engineering/heuristics.md`, `topics/product-strategy/`, and `index.md`) to integrate codified mental models and frameworks.
+   - Scan `/Users/jagveersinghbrar/Projects/Learning management` (`topics/ai-engineering/heuristics.md`, `topics/product-strategy/`, and `index.md`) to integrate codified mental models and frameworks.
    - Check relevant project workspaces and `jskills`/`jskills-private` catalogs to reuse existing primitives.
 6. **Cross-Skill Ecosystem Impact Audit:**
-   - Check if upstream or downstream skills ([`update-context`](file:///Users/jagveersingh.brar/.agents/skills/update-context/SKILL.md), [`inbox-triage`](file:///Users/jagveersingh.brar/.agents/skills/inbox-triage/SKILL.md), [`session-analyser`](file:///Users/jagveersingh.brar/.agents/skills/session-analyser/SKILL.md)) interact with this data or domain.
+   - Check if upstream or downstream skills ([`update-context`](file:///Users/jagveersinghbrar/.agents/skills/update-context/SKILL.md), [`inbox-triage`](file:///Users/jagveersinghbrar/.agents/skills/inbox-triage/SKILL.md), [`session-analyser`](file:///Users/jagveersinghbrar/.agents/skills/session-analyser/SKILL.md)) interact with this data or domain.
    - Identify any required schema alignments (e.g. task table schemas, entity routing).
 7. Run Adversarial Pre-Mortem Audit (*What non-obvious failure modes, cognitive fatigue traps, or API limits could fail this skill?*).
 
@@ -171,7 +171,7 @@ Draft `SKILL.md` using Blueprint A, B, or C below.
    `chmod 555 "<target-repo>/<skill-name>/scripts/<tool>.py"`
 3. Link to global discovery hub:
    `ln -sfn "<target-repo>/<skill-name>" "$HOME/.agents/skills/<skill-name>"`
-4. **Register in Active Topics:** Add `<skill-name>` to `Routing Entities & Keywords` for `jskills` or `jskills-private` in [`~/active-topics.md`](file:///Users/jagveersingh.brar/active-topics.md).
+4. **Register in Active Topics:** Add `<skill-name>` to `Routing Entities & Keywords` for `jskills` or `jskills-private` in [`~/active-topics.md`](file:///Users/jagveersinghbrar/active-topics.md).
 5. Validate YAML frontmatter formula, uppercase `SKILL.md`, and markdown links.
 
 ---
@@ -191,11 +191,11 @@ Evaluate the mined workflow against this strict gate:
   - Does it require specialized prompts, safety boundaries, schema enforcement, or custom CLI scripts?
   $\rightarrow$ **Proceed to Step 2.3.**
 * **Fail Criteria (Rule/Prompt Only):**
-  - Is it a single instruction, general preference, or tone constraint? $\rightarrow$ **Reject skill creation; propose update to [`context.md`](file:///Users/jagveersingh.brar/Projects/jskills/context.md)**.
-  - Is it a reusable 1-turn prompt snippet? $\rightarrow$ **Reject skill creation; propose addition to [`prompt-library.md`](file:///Users/jagveersingh.brar/Projects/jskills/prompt-library.md)**.
+  - Is it a single instruction, general preference, or tone constraint? $\rightarrow$ **Reject skill creation; propose update to [`context.md`](file:///Users/jagveersinghbrar/Projects/jskills/context.md)**.
+  - Is it a reusable 1-turn prompt snippet? $\rightarrow$ **Reject skill creation; propose addition to [`prompt-library.md`](file:///Users/jagveersinghbrar/Projects/jskills/prompt-library.md)**.
 
 #### Step 2.3: Prior Art Discovery & Triage (Mandatory Hard Gate)
-1. Run `search_web` against local and online registries ([`references/skill-registries.md`](file:///Users/jagveersingh.brar/Projects/jskills/references/skill-registries.md)).
+1. Run `search_web` against local and online registries ([`references/skill-registries.md`](file:///Users/jagveersinghbrar/Projects/jskills/references/skill-registries.md)).
 2. Render the **Prior Art Audit Table** in the visible chat.
 
 #### Step 2.4: Generate Scoped Proposal Artifact
@@ -217,7 +217,7 @@ Upon user review and confirmation:
    `chmod 555 "<target-repo>/<skill-name>/scripts/<tool>.py"`
 3. Link to global discovery hub:
    `ln -sfn "<target-repo>/<skill-name>" "$HOME/.agents/skills/<skill-name>"`
-4. Register `<skill-name>` under `jskills` or `jskills-private` routing entities in [`~/active-topics.md`](file:///Users/jagveersingh.brar/active-topics.md).
+4. Register `<skill-name>` under `jskills` or `jskills-private` routing entities in [`~/active-topics.md`](file:///Users/jagveersinghbrar/active-topics.md).
 
 ---
 
@@ -310,7 +310,7 @@ description: >-
 
 ### Step 1: Inspection / Retrieval
 ```bash
-uv run /Users/jagveersingh.brar/Projects/jskills/<skill-name>/scripts/<tool>.py <subcommand> --json
+uv run /Users/jagveersinghbrar/Projects/jskills/<skill-name>/scripts/<tool>.py <subcommand> --json
 ```
 
 ### Step 2: Processing & Presentation
@@ -318,7 +318,7 @@ uv run /Users/jagveersingh.brar/Projects/jskills/<skill-name>/scripts/<tool>.py 
 
 ### Step 3: Action & Mutation (Guarded)
 ```bash
-uv run /Users/jagveersingh.brar/Projects/jskills/<skill-name>/scripts/<tool>.py <mutation-cmd> <args>
+uv run /Users/jagveersinghbrar/Projects/jskills/<skill-name>/scripts/<tool>.py <mutation-cmd> <args>
 ```
 
 ---

@@ -2,8 +2,8 @@
 
 **Execution Date:** 2026-09-03T12:41:00+02:00  
 **Subagent IDs:**
-- **`spar` Runner:** [`fda6c936-5bec-4a6e-8a4e-ea901242619c`](file:///Users/jagveersingh.brar/.gemini/antigravity-cli/brain/fda6c936-5bec-4a6e-8a4e-ea901242619c/.system_generated/logs/transcript.jsonl)
-- **`dare` Runner:** [`6679bd8a-15cb-4bd5-b34a-ddf603ea42bd`](file:///Users/jagveersingh.brar/.gemini/antigravity-cli/brain/6679bd8a-15cb-4bd5-b34a-ddf603ea42bd/.system_generated/logs/transcript.jsonl)
+- **`spar` Runner:** [`fda6c936-5bec-4a6e-8a4e-ea901242619c`](file:///Users/jagveersinghbrar/.gemini/antigravity-cli/brain/fda6c936-5bec-4a6e-8a4e-ea901242619c/.system_generated/logs/transcript.jsonl)
+- **`dare` Runner:** [`6679bd8a-15cb-4bd5-b34a-ddf603ea42bd`](file:///Users/jagveersinghbrar/.gemini/antigravity-cli/brain/6679bd8a-15cb-4bd5-b34a-ddf603ea42bd/.system_generated/logs/transcript.jsonl)
 
 ---
 

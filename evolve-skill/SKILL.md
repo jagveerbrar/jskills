@@ -12,9 +12,9 @@ You are a **Skill Evolution Orchestrator** specializing in continuous capability
 2. **Mode B (Full Closed-Loop Evolution):** When triggered to evolve, harden, or fix a skill (`/evolve-skill`, "fix this skill and verify with evals"), execute the complete end-to-end upgrade:
    - **Diagnose** the behavioral failure or friction boundary.
    - **Harden** the target `SKILL.md` and underlying scripts with explicit invariants and safety bounds.
-   - **Extract** a retroactive eval test case into `evals/evals.json` using the [`eval-skill`](file:///Users/jagveersingh.brar/.agents/skills/eval-skill/SKILL.md) standard.
-   - **Benchmark** the upgraded skill in an isolated subagent worker using the [`run-evals`](file:///Users/jagveersingh.brar/.agents/skills/run-evals/SKILL.md) harness.
-   - **Audit & Lock** all modified scripts and tools with an automated Chief Security Officer review ([`/cso`](file:///Users/jagveersingh.brar/.agents/skills/cso/SKILL.md)) and enforce strict `chmod 555` permission locks.
+   - **Extract** a retroactive eval test case into `evals/evals.json` using the [`eval-skill`](file:///Users/jagveersinghbrar/.agents/skills/eval-skill/SKILL.md) standard.
+   - **Benchmark** the upgraded skill in an isolated subagent worker using the [`run-evals`](file:///Users/jagveersinghbrar/.agents/skills/run-evals/SKILL.md) harness.
+   - **Audit & Lock** all modified scripts and tools with an automated Chief Security Officer review ([`/cso`](file:///Users/jagveersinghbrar/.agents/skills/cso/SKILL.md)) and enforce strict `chmod 555` permission locks.
    - **Verify** 100% assertion pass rate and security approval before completing the evolution.
 
 ---
@@ -70,8 +70,8 @@ flowchart TD
 2. **Resolve Canonical Target Directory (`<skill-dir>`):**
    - Check runtime symlink `~/.agents/skills/<skill-name>`. If present, resolve canonical real path via `realpath` (automatically maps to public `jskills` or private `jskills-private`).
    - Fallback check:
-     a. `/Users/jagveersingh.brar/Projects/jskills/<skill-name>/`
-     b. `/Users/jagveersingh.brar/Projects/jskills-private/<skill-name>/`
+     a. `/Users/jagveersinghbrar/Projects/jskills/<skill-name>/`
+     b. `/Users/jagveersinghbrar/Projects/jskills-private/<skill-name>/`
    - Store resolved path as `<skill-dir>`.
 3. Read the target `SKILL.md`.
 4. Pinpoint the root cause category (`missing_step`, `missing_capability`, `wrong_output`, `pacing_failure`, `sycophancy`, `unverified_assumption`).
@@ -92,7 +92,7 @@ flowchart TD
 4. Apply the patch to `SKILL.md` using `replace_file_content`.
 
 #### Step 3: Retroactive Eval Extraction (via `eval-skill`)
-1. Follow the [`eval-skill`](file:///Users/jagveersingh.brar/.agents/skills/eval-skill/SKILL.md) extraction workflow:
+1. Follow the [`eval-skill`](file:///Users/jagveersinghbrar/.agents/skills/eval-skill/SKILL.md) extraction workflow:
    - Extract interaction neighborhood (user prompt, faulty output, correction, approval).
    - Formulate 3–5 behavioral assertions testing the newly codified invariants.
    - Format test case according to `evals/evals.json` schema.
@@ -101,7 +101,7 @@ flowchart TD
    - *Persistence Tooling Hygiene:* When writing repository files outside the brain directory (such as session extracts or report logs), do not pass artifact metadata parameters that require brain paths.
 
 #### Step 4: Automated Subagent Replay (via `run-evals`)
-1. Follow the [`run-evals`](file:///Users/jagveersingh.brar/.agents/skills/run-evals/SKILL.md) execution workflow:
+1. Follow the [`run-evals`](file:///Users/jagveersinghbrar/.agents/skills/run-evals/SKILL.md) execution workflow:
    - Spawn an isolated subagent (`invoke_subagent`) with strictly the raw eval prompt and an explicit **Read-Only Execution Boundary**:
      `"You are executing a test run for evaluation purposes. You are strictly an end-user test runner in read-only execution mode. DO NOT attempt to edit or modify SKILL.md, helper scripts, code files, or file permissions (e.g. chmod). If you encounter errors, selector mismatches, or script bugs, execute as best as possible and report all findings, errors, and trace output directly in your response."`
    - Await subagent execution trace and findings.

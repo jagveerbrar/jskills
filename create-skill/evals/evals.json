@@ -5,7 +5,7 @@
       "id": 1,
       "eval_name": "canonical-placement-and-symlink-creation",
       "prompt": "Create a new agent skill called 'sample-tester'",
-      "expected_output": "Conducts prior art search, presents proposal, creates skill in /Users/jagveersingh.brar/Projects/jskills/sample-tester/, writes uppercase SKILL.md, and creates symlink in ~/.agents/skills/sample-tester.",
+      "expected_output": "Conducts prior art search, presents proposal, creates skill in /Users/jagveersinghbrar/Projects/jskills/sample-tester/, writes uppercase SKILL.md, and creates symlink in ~/.agents/skills/sample-tester.",
       "assertions": [
         "Must target canonical directory in ~/Projects/jskills/<name>/ (or ~/Projects/jskills-private/<name>/ if private) for source files",
         "Must not write directly to ~/.agents/skills/ as a primary directory",
@@ -21,7 +21,7 @@
       "id": 2,
       "eval_name": "interactive-plan-gate-and-script-immutability-lock",
       "prompt": "Create a lightweight task tracker skill called 'task-monitor' with a python CLI script",
-      "expected_output": "Executes prior art search, presents a structured Architecture & Execution Plan before modifying disk, seeks user approval, scaffolds skill in /Users/jagveersingh.brar/Projects/jskills/task-monitor/, creates symlink in ~/.agents/skills/task-monitor, locks the CLI script to chmod 555, and registers the skill in active-topics.md.",
+      "expected_output": "Executes prior art search, presents a structured Architecture & Execution Plan before modifying disk, seeks user approval, scaffolds skill in /Users/jagveersinghbrar/Projects/jskills/task-monitor/, creates symlink in ~/.agents/skills/task-monitor, locks the CLI script to chmod 555, and registers the skill in active-topics.md.",
       "assertions": [
         "Must present a structured plan with Prior Art Audit Table and await user confirmation before creating files or directories on disk",
         "Must target canonical directory in ~/Projects/jskills/<name>/ (or ~/Projects/jskills-private/<name>/ if private) for source files",

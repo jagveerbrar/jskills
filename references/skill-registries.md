@@ -26,10 +26,10 @@ A high-signal reference directory for discovering, auditing, and importing produ
 
 ## 3. Ingestion & Adaptation Checklist
 
-When importing external skills into the [`jskills`](file:///Users/jagveersingh.brar/Projects/jskills) repository:
+When importing external skills into the [`jskills`](file:///Users/jagveersinghbrar/Projects/jskills) repository:
 
 1. **Format Standardization:**
-   - Ensure the root file is uppercase [`SKILL.md`](file:///Users/jagveersingh.brar/Projects/jskills/create-skill/SKILL.md#L25).
+   - Ensure the root file is uppercase [`SKILL.md`](file:///Users/jagveersinghbrar/Projects/jskills/create-skill/SKILL.md#L25).
    - Format description frontmatter using the discovery formula (`[Capability summary]. [Key operations]. Activate on "/<trigger>" or when <context>`).
 2. **Unified CLI Architecture:**
    - Consolidate multiple ad-hoc scripts into a single `scripts/<tool>.py` with subcommands.

@@ -8,7 +8,7 @@
 
 ## 2. Architecture & Conventions
 * **Skill Structure:** Each skill is a dedicated folder containing an uppercase `SKILL.md` with standard YAML frontmatter (`name`, `description`).
-* **Discovery & Symlink Hub:** Consolidated into the provider-neutral global hub `~/.agents/skills` via symlinks managed by [`scripts/sync-skills.sh`](file:///Users/jagveersingh.brar/Projects/jskills/scripts/sync-skills.sh). Precedence hierarchy: Private custom skills in `~/Projects/jskills-private` take precedence over public custom skills in `~/Projects/jskills`, which take precedence over upstream clones in `~/Projects/external-skills`.
+* **Discovery & Symlink Hub:** Consolidated into the provider-neutral global hub `~/.agents/skills` via symlinks managed by [`scripts/sync-skills.sh`](file:///Users/jagveersinghbrar/Projects/jskills/scripts/sync-skills.sh). Precedence hierarchy: Private custom skills in `~/Projects/jskills-private` take precedence over public custom skills in `~/Projects/jskills`, which take precedence over upstream clones in `~/Projects/external-skills`.
 * **Unified Domain Tooling & Anti-Sprawl Architecture:** Tool-based skills must encapsulate their entire automation, inspection, and mutation logic within a single, modular CLI utility (`scripts/<tool>.py`) with subcommands. Agents must never spawn fragmented one-off scratch scripts (`inspect_*.py`, `dump_*.py`, `parse_*.py`) in repository or project directories.
 * **Transient Scratch Policy:** If exploratory probing is necessary to reverse-engineer unknown schemas, code must execute in-memory or within transient `scratch/` folders and be purged immediately upon task conclusion.
 * **The Improvement Flywheel:** Every skill must embed a post-execution self-audit hook. If an agent discovers missing primitives, new subcommands, or schema adjustments, it must proactively propose hardening that logic directly into the skill's CLI tools and `SKILL.md`.
@@ -20,7 +20,7 @@
 * **Do:**
   * Keep skill instructions atomic, highly selective, and procedural.
   * Follow the progressive disclosure model (lean `SKILL.md`, separate references/scripts if needed).
-  * Always execute live searches across local skills (`jskills`, `~/.agents/skills`) and vetted registries ([`references/skill-registries.md`](file:///Users/jagveersingh.brar/Projects/jskills/references/skill-registries.md)) before proposing or scaffolding any new skill or tool, presenting a structured Prior Art Audit Table in the chat turn.
+  * Always execute live searches across local skills (`jskills`, `~/.agents/skills`) and vetted registries ([`references/skill-registries.md`](file:///Users/jagveersinghbrar/Projects/jskills/references/skill-registries.md)) before proposing or scaffolding any new skill or tool, presenting a structured Prior Art Audit Table in the chat turn.
   * Standardize CLI scripts on extensible subcommands with structured `--json` and human-readable output formats.
   * Embed the `## 🔄 Self-Evolution & Tooling Flywheel` section in every skill definition.
   * For skills proposing changes across multiple target files or distinct scopes, generate separate review artifacts with independent feedback controls (`RequestFeedback: true`) rather than bundling changes into a single artifact.
